@@ -328,7 +328,6 @@
       background:#fff;
       border:1px solid var(--line);
       border-radius: var(--radius);
-      overflow:hidden;
     }
     .cal .dow, .cal .days{
       display:grid;
@@ -526,6 +525,11 @@
             <h3><span lang="en">Notes</span><span lang="ko">메모</span></h3>
             <div class="muted" id="detailNotes">—</div>
           </div>
+
+          <div class="section">
+            <h3><span lang="en">Comments</span><span lang="ko">댓글</span></h3>
+            <div id="disqus_thread"></div>
+          </div>
         </section>
 
         <!-- VIEW: Guests calendar -->
@@ -546,7 +550,7 @@
           </div>
 
           <div class="monthbar">
-            <div class="chip">November 2025</div>
+            <div class="chip">January 2026</div>
             <div style="display:flex; gap:8px;">
               <button class="chip" type="button" title="Prev">&lt;</button>
               <button class="chip" type="button" title="Next">&gt;</button>
@@ -754,15 +758,15 @@
     ];
 
     const guestEvents = [
-      { name: "Owen Brooks",   start: "2025-11-03", end: "2025-11-05" },
-      { name: "Mason Lewis",   start: "2025-11-07", end: "2025-11-09" },
-      { name: "Noah Jenkins",  start: "2025-11-09", end: "2025-11-10" },
-      { name: "Emma Miller",   start: "2025-11-11", end: "2025-11-12" },
-      { name: "Ethan Wilson",  start: "2025-11-12", end: "2025-11-14" },
-      { name: "Isabella White",start: "2025-11-17", end: "2025-11-18" },
-      { name: "Jackson Lee",   start: "2025-11-18", end: "2025-11-20" },
-      { name: "Alice Brown",   start: "2025-11-20", end: "2025-11-22" },
-      { name: "Julia Hall",    start: "2025-11-21", end: "2025-11-22" }
+      { name: "Owen Brooks",   start: "2026-01-03", end: "2026-01-05" },
+      { name: "Mason Lewis",   start: "2026-01-07", end: "2026-01-09" },
+      { name: "Noah Jenkins",  start: "2026-01-09", end: "2026-01-10" },
+      { name: "Emma Miller",   start: "2026-01-11", end: "2026-01-12" },
+      { name: "Ethan Wilson",  start: "2026-01-12", end: "2026-01-14" },
+      { name: "Isabella White",start: "2026-01-17", end: "2026-01-18" },
+      { name: "Jackson Lee",   start: "2026-01-18", end: "2026-01-20" },
+      { name: "Alice Brown",   start: "2026-01-20", end: "2026-01-22" },
+      { name: "Julia Hall",    start: "2026-01-21", end: "2026-01-22" }
     ];
 
     const state = {
@@ -870,11 +874,23 @@
       $("#detailAfter").src = p.afterUrl;
       $("#detailNotes").textContent = p.notes?.trim() ? p.notes : "—";
       $("#topTitle").textContent = p.room;
+
+      // --- Disqus config ---
+      var disqus_config = function () {
+        this.page.url = window.location.href;
+        this.page.identifier = p.id;
+      };
+      if (window.DISQUS) {
+        DISQUS.reset({
+          reload: true,
+          config: disqus_config
+        });
+      }
     }
 
-    // --- Calendar rendering (Nov 2025 fixed demo) ---
+    // --- Calendar rendering (Jan 2026 fixed demo) ---
     function renderCalendar(){
-      const year = 2025, monthIndex = 10; // 0=Jan, 10=Nov
+      const year = 2026, monthIndex = 0; // 0=Jan
       const first = new Date(year, monthIndex, 1);
       const last  = new Date(year, monthIndex + 1, 0);
       const startDow = first.getDay();
@@ -900,7 +916,7 @@
           isMuted = true;
         } else {
           dayNum = (i - startDow + 1);
-          iso = `${year}-11-${String(dayNum).padStart(2,"0")}`;
+          iso = `${year}-01-${String(dayNum).padStart(2,"0")}`;
         }
 
         if(isMuted) cell.classList.add("muted");
@@ -1022,5 +1038,23 @@
     const savedLang = localStorage.getItem("lang") || "en";
     applyLang(savedLang);
   </script>
+<script>
+    /**
+    *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
+    *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
+    /*
+    var disqus_config = function () {
+    this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
+    this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
+    };
+    */
+    (function() { // DON'T EDIT BELOW THIS LINE
+    var d = document, s = d.createElement('script');
+    s.src = 'https://https-cleeaning-management-pages-dev.disqus.com/embed.js';
+    s.setAttribute('data-timestamp', +new Date());
+    (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
 </body>
 </html>
