@@ -1,14 +1,878 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello World</title>
-  <link href='/style.css' rel='stylesheet'>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Room Cleaning Photos</title>
+  <style>
+    :root{
+      --bg:#f5f6f7;
+      --card:#ffffff;
+      --text:#111827;
+      --muted:#6b7280;
+      --line:#e5e7eb;
+      --accent:#9db27c;     /* 스크린샷 느낌의 연한 그린 */
+      --accent-2:#7e9660;
+      --shadow: 0 10px 25px rgba(0,0,0,.08);
+      --radius: 16px;
+      --radius-sm: 12px;
+      --nav-h: 74px;
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans KR", Arial, sans-serif;
+      background:#0b1220;
+      color:var(--text);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+
+    /* iPhone-like frame */
+    .phone{
+      width:min(420px, 100%);
+      background:#0b0f16;
+      border-radius: 42px;
+      padding:14px;
+      box-shadow: 0 30px 80px rgba(0,0,0,.45);
+    }
+    .screen{
+      background: var(--bg);
+      border-radius: 32px;
+      overflow:hidden;
+      min-height: 820px;
+      position:relative;
+    }
+    .status{
+      height:52px;
+      background: linear-gradient(#f8fafc, #f5f6f7);
+      display:flex;
+      align-items:flex-end;
+      justify-content:center;
+      padding: 10px 16px 8px;
+      color:#111827;
+      font-size:12px;
+    }
+    .status .notch{
+      width: 140px;
+      height: 28px;
+      background:#0b0f16;
+      border-radius: 18px;
+      margin:auto;
+    }
+
+    /* Top bar */
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding: 14px 16px;
+      background: var(--bg);
+      border-bottom:1px solid var(--line);
+    }
+    .topbar .left, .topbar .right{
+      display:flex; align-items:center; gap:10px;
+      min-width: 88px;
+    }
+    .icon-btn{
+      border:0;
+      background:transparent;
+      padding:8px;
+      border-radius: 12px;
+      cursor:pointer;
+      color: var(--accent-2);
+    }
+    .icon{
+      width:20px; height:20px; display:inline-block;
+      vertical-align:middle;
+    }
+    .title{
+      font-weight:700;
+      font-size:20px;
+    }
+
+    /* Content area */
+    main{
+      padding: 14px 16px calc(var(--nav-h) + 14px);
+    }
+
+    /* Search row */
+    .row{
+      display:flex; gap:10px; align-items:center;
+    }
+    .search{
+      flex:1;
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display:flex;
+      gap:8px;
+      align-items:center;
+      color:var(--muted);
+    }
+    .search input{
+      border:0;
+      outline:0;
+      background:transparent;
+      width:100%;
+      font-size:14px;
+    }
+    .filter{
+      width:42px;
+      height:42px;
+      border-radius: 12px;
+      border:1px solid var(--line);
+      background:#fff;
+      cursor:pointer;
+      display:flex; align-items:center; justify-content:center;
+      color: var(--muted);
+    }
+
+    /* Cards grid */
+    .grid{
+      margin-top:14px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius: 14px;
+      overflow:hidden;
+      box-shadow: 0 4px 14px rgba(0,0,0,.04);
+      cursor:pointer;
+    }
+    .thumb{
+      width:100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display:block;
+      background:#eef2f7;
+    }
+    .card .meta{
+      padding:10px 10px 12px;
+    }
+    .meta .room{
+      font-weight:700;
+      font-size:14px;
+      margin-bottom:2px;
+    }
+    .meta .date{
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    /* Detail page */
+    .section{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-top:12px;
+    }
+    .section h3{
+      margin:0 0 10px;
+      font-size:18px;
+    }
+    .muted{ color:var(--muted); }
+    .kv{
+      display:grid;
+      grid-template-columns: 1fr auto;
+      gap:10px 12px;
+      align-items:center;
+      font-size:14px;
+    }
+    .kv .k{ color:var(--muted); }
+    .divider{ height:1px; background:var(--line); margin:12px 0; }
+    .pill-btn{
+      width:100%;
+      border:1px solid #dfe6d4;
+      background: #eaf0df;
+      color:#3b4a2a;
+      font-weight:700;
+      border-radius: 14px;
+      padding: 12px 14px;
+      cursor:pointer;
+      display:flex;
+      gap:8px;
+      align-items:center;
+      justify-content:center;
+    }
+    .photo{
+      width:100%;
+      border-radius: 14px;
+      border:1px solid var(--line);
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display:block;
+      background:#eef2f7;
+    }
+
+    /* Bottom nav */
+    .bottom-nav{
+      position:absolute;
+      left:0; right:0; bottom:0;
+      height: var(--nav-h);
+      background: #fff;
+      border-top:1px solid var(--line);
+      display:flex;
+      align-items:center;
+      justify-content:space-around;
+      padding: 10px 14px 18px;
+    }
+    .tab{
+      border:0;
+      background:transparent;
+      cursor:pointer;
+      color:var(--muted);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:6px;
+      font-size:12px;
+    }
+    .tab.active{ color: var(--accent-2); font-weight:700; }
+
+    /* Views */
+    [data-view]{ display:none; }
+    [data-view].active{ display:block; }
+
+    /* Modal */
+    .overlay{
+      position:absolute;
+      inset:0;
+      background: rgba(0,0,0,.45);
+      display:none;
+      align-items:flex-end;
+      justify-content:center;
+      padding: 12px;
+    }
+    .overlay.open{ display:flex; }
+    .sheet{
+      width:100%;
+      background:#fff;
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      border:1px solid var(--line);
+      max-height: 86%;
+      overflow:auto;
+    }
+    .sheet-head{
+      padding: 10px 14px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      border-bottom:1px solid var(--line);
+    }
+    .handle{
+      width:42px; height:5px; border-radius:999px;
+      background:#e5e7eb;
+      margin: 10px auto 0;
+    }
+    .sheet-body{ padding: 14px; }
+    .field{ margin-bottom: 12px; }
+    label{ display:block; font-size:12px; color:var(--muted); margin-bottom:6px; }
+    input, textarea{
+      width:100%;
+      border:1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size:14px;
+      outline:none;
+      background:#fff;
+    }
+    textarea{ min-height: 92px; resize: vertical; }
+    .actions{
+      display:flex;
+      gap:10px;
+      padding: 12px 14px 16px;
+      border-top:1px solid var(--line);
+      background:#fff;
+    }
+    .btn{
+      flex:1;
+      border-radius: 14px;
+      padding: 12px 14px;
+      cursor:pointer;
+      font-weight:700;
+      border:1px solid var(--line);
+      background:#fff;
+    }
+    .btn.primary{
+      background: #dfe9cf;
+      border-color:#cfe0b4;
+      color:#2f3a1f;
+    }
+
+    /* Simple calendar */
+    .monthbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin-top: 14px;
+    }
+    .monthbar .chip{
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size:13px;
+      color:#111827;
+      display:flex; align-items:center; gap:8px;
+    }
+    .cal{
+      margin-top:12px;
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      overflow:hidden;
+    }
+    .cal .dow, .cal .days{
+      display:grid;
+      grid-template-columns: repeat(7, 1fr);
+    }
+    .cal .dow div{
+      padding: 10px 8px;
+      font-size:12px;
+      color:var(--muted);
+      border-bottom:1px solid var(--line);
+      background:#fafafa;
+      text-align:center;
+    }
+    .day{
+      min-height: 78px;
+      border-right:1px solid var(--line);
+      border-bottom:1px solid var(--line);
+      padding: 8px 8px 6px;
+      position:relative;
+      background:#fff;
+    }
+    .day:nth-child(7n){ border-right:0; }
+    .day .num{
+      font-size:12px;
+      color:var(--muted);
+    }
+    .event{
+      margin-top:6px;
+      background: #8aa86a;
+      color:#fff;
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-size:11px;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .day.muted{ background:#fbfbfb; }
+  </style>
 </head>
+
 <body>
-  <h1>Hello, world!</h1>
-  <button onclick="console.log('hello');">Press me</button>
-  <script defer type="text/javascript" src="/main.js"></script>
+  <div class="phone">
+    <div class="screen" id="app">
+      <div class="status"><div class="notch" aria-hidden="true"></div></div>
+
+      <!-- Topbar (내용에 따라 제목/버튼이 바뀜) -->
+      <div class="topbar">
+        <div class="left">
+          <button class="icon-btn" id="btnBack" title="Back" style="display:none;">
+            <!-- left arrow -->
+            <svg class="icon" viewBox="0 0 24 24" fill="none">
+              <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <button class="icon-btn" id="btnMenu" title="Menu">
+            <!-- hamburger -->
+            <svg class="icon" viewBox="0 0 24 24" fill="none">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="title" id="topTitle">Room Cleaning Photos</div>
+
+        <div class="right">
+          <button class="icon-btn" id="btnAdd" title="Add">
+            <!-- plus circle -->
+            <svg class="icon" viewBox="0 0 24 24" fill="none">
+              <path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <main>
+        <!-- VIEW: Photos list -->
+        <section data-view="photos" class="active">
+          <div class="row">
+            <div class="search">
+              <svg class="icon" viewBox="0 0 24 24" fill="none">
+                <path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+              </svg>
+              <input id="photoSearch" placeholder="Search" />
+            </div>
+            <button class="filter" title="Filter">
+              <svg class="icon" viewBox="0 0 24 24" fill="none">
+                <path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="grid" id="photosGrid"></div>
+        </section>
+
+        <!-- VIEW: Photo detail -->
+        <section data-view="photoDetail">
+          <div class="section" style="margin-top:0;">
+            <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px;">
+              <div>
+                <div style="font-weight:800; font-size:22px;" id="detailRoom">A</div>
+                <div class="muted" style="margin-top:4px;" id="detailDate">November 15, 2025</div>
+              </div>
+              <button class="pill-btn" style="width:auto; padding:10px 12px;" title="Edit">
+                <svg class="icon" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 20h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4 11.5-11.5z"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Edit
+              </button>
+            </div>
+          </div>
+
+          <div class="section">
+            <h3>Cleaning Details</h3>
+            <div class="kv">
+              <div class="k">Room</div><div id="detailRoom2">A</div>
+              <div class="k">Upload Date &amp; Time</div><div id="detailUploadAt">November 8, 2025 at 11:00 PM</div>
+            </div>
+          </div>
+
+          <div class="section">
+            <h3>Before Photo</h3>
+            <img id="detailBefore" class="photo" alt="Before" src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200&auto=format&fit=crop&q=60" />
+          </div>
+
+          <div class="section">
+            <h3>After Photo</h3>
+            <img id="detailAfter" class="photo" alt="After" src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=1200&auto=format&fit=crop&q=60" />
+          </div>
+
+          <div class="section">
+            <h3>Notes</h3>
+            <div class="muted" id="detailNotes">—</div>
+          </div>
+        </section>
+
+        <!-- VIEW: Guests calendar -->
+        <section data-view="guests">
+          <div class="row">
+            <div class="search">
+              <svg class="icon" viewBox="0 0 24 24" fill="none">
+                <path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+              </svg>
+              <input id="guestSearch" placeholder="Search" />
+            </div>
+            <button class="filter" title="Filter">
+              <svg class="icon" viewBox="0 0 24 24" fill="none">
+                <path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="monthbar">
+            <div class="chip">November 2025</div>
+            <div style="display:flex; gap:8px;">
+              <button class="chip" type="button" title="Prev">&lt;</button>
+              <button class="chip" type="button" title="Next">&gt;</button>
+            </div>
+          </div>
+
+          <div class="cal">
+            <div class="dow">
+              <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+            </div>
+            <div class="days" id="calDays"></div>
+          </div>
+
+          <div class="section">
+            <h3>Tip</h3>
+            <div class="muted">일정 바(초록 pill)를 클릭하면 게스트 상세로 이동하도록 확장할 수 있습니다.</div>
+          </div>
+        </section>
+
+        <!-- VIEW: Guest detail -->
+        <section data-view="guestDetail">
+          <div class="section" style="margin-top:0;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <div style="font-weight:900; font-size:22px;" id="guestName">Yoonji Kim</div>
+                <div class="muted" id="guestSource" style="margin-top:4px;">Airbnb</div>
+              </div>
+              <button class="icon-btn" id="btnCloseGuest" title="Close">
+                <svg class="icon" viewBox="0 0 24 24" fill="none">
+                  <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="section">
+            <h3>Accommodation Details</h3>
+            <div class="kv">
+              <div class="k">Room Type</div><div id="guestRoom">A</div>
+              <div class="k">Check-in Date</div><div id="guestIn">6/20/2025</div>
+              <div class="k">Check-out Date</div><div id="guestOut">6/22/2025</div>
+            </div>
+          </div>
+
+          <div class="section">
+            <h3>Review</h3>
+            <div class="kv" style="grid-template-columns: 120px 1fr;">
+              <div class="muted" id="reviewDate">November 8, 2025</div>
+              <div id="reviewText">Respectful, communicative, clean and tidy. Recommend!</div>
+            </div>
+            <div class="divider"></div>
+            <button class="pill-btn" title="Edit Review">
+              <svg class="icon" viewBox="0 0 24 24" fill="none">
+                <path d="M12 20h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4 11.5-11.5z"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Edit
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <!-- Bottom nav -->
+      <nav class="bottom-nav" aria-label="Bottom navigation">
+        <button class="tab" data-nav="guests" id="tabGuests" type="button" title="Guests">
+          <svg class="icon" viewBox="0 0 24 24" fill="none">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          Guests
+        </button>
+
+        <button class="tab active" data-nav="photos" id="tabPhotos" type="button" title="Room Cleaning Photos">
+          <svg class="icon" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/>
+            <path d="M8 11l2-2 4 4 2-2 3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Room Cleaning Photos
+        </button>
+      </nav>
+
+      <!-- Modal: Add cleaning photo entry -->
+      <div class="overlay" id="overlay">
+        <div class="sheet" role="dialog" aria-modal="true" aria-label="Add Room Cleaning Photo">
+          <div class="handle" aria-hidden="true"></div>
+          <div class="sheet-head">
+            <div style="font-weight:800;">Room Cleaning Photos</div>
+            <button class="icon-btn" id="btnCloseModal" title="Close">
+              <svg class="icon" viewBox="0 0 24 24" fill="none">
+                <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+
+          <form class="sheet-body" id="addForm">
+            <div class="field">
+              <label>Room</label>
+              <input name="room" placeholder="A" />
+            </div>
+
+            <div class="field">
+              <label>Date</label>
+              <input name="date" placeholder="mm/dd/yyyy --:-- --" />
+            </div>
+
+            <div class="field">
+              <label>Before Photo</label>
+              <input name="beforeUrl" placeholder="Choose an image... (URL)" />
+            </div>
+
+            <div class="field">
+              <label>After Photo</label>
+              <input name="afterUrl" placeholder="Choose an image... (URL)" />
+            </div>
+
+            <div class="field">
+              <label>Upload Time</label>
+              <input name="uploadAt" placeholder="mm/dd/yyyy --:-- --" />
+            </div>
+
+            <div class="field">
+              <label>Cleaning Notes</label>
+              <textarea name="notes" placeholder=""></textarea>
+            </div>
+
+            <div class="actions">
+              <button class="btn" type="button" id="btnCancel">Cancel</button>
+              <button class="btn primary" type="submit">Submit</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // --- Demo data (원하는 데이터 구조로 교체 가능) ---
+    const photos = [
+      {
+        id: "A-2025-11-15",
+        room: "A",
+        dateLabel: "November 15, 2025",
+        uploadAt: "November 8, 2025 at 11:00 PM",
+        beforeUrl: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200&auto=format&fit=crop&q=60",
+        afterUrl:  "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=1200&auto=format&fit=crop&q=60",
+        notes: ""
+      },
+      {
+        id: "B-2025-11-12",
+        room: "B",
+        dateLabel: "November 12, 2025",
+        uploadAt: "November 12, 2025 at 10:10 AM",
+        beforeUrl: "https://images.unsplash.com/photo-1449247709967-d4461a6a6103?w=1200&auto=format&fit=crop&q=60",
+        afterUrl:  "https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?w=1200&auto=format&fit=crop&q=60",
+        notes: "Deep clean completed."
+      },
+      {
+        id: "C-2025-11-10",
+        room: "C",
+        dateLabel: "November 10, 2025",
+        uploadAt: "November 10, 2025 at 5:40 PM",
+        beforeUrl: "https://images.unsplash.com/photo-1484101403633-562f891dc89a?w=1200&auto=format&fit=crop&q=60",
+        afterUrl:  "https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=1200&auto=format&fit=crop&q=60",
+        notes: "Laundry collected."
+      }
+    ];
+
+    const guestEvents = [
+      { name: "Owen Brooks",   start: "2025-11-03", end: "2025-11-05" },
+      { name: "Mason Lewis",   start: "2025-11-07", end: "2025-11-09" },
+      { name: "Noah Jenkins",  start: "2025-11-09", end: "2025-11-10" },
+      { name: "Emma Miller",   start: "2025-11-11", end: "2025-11-12" },
+      { name: "Ethan Wilson",  start: "2025-11-12", end: "2025-11-14" },
+      { name: "Isabella White",start: "2025-11-17", end: "2025-11-18" },
+      { name: "Jackson Lee",   start: "2025-11-18", end: "2025-11-20" },
+      { name: "Alice Brown",   start: "2025-11-20", end: "2025-11-22" },
+      { name: "Julia Hall",    start: "2025-11-21", end: "2025-11-22" }
+    ];
+
+    const state = {
+      view: "photos",
+      stack: [],
+      selectedPhotoId: photos[0].id
+    };
+
+    // --- Helpers ---
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+    function setTopbarForView(view){
+      const title = $("#topTitle");
+      const back = $("#btnBack");
+      const add  = $("#btnAdd");
+      const menu = $("#btnMenu");
+
+      if(view === "photos"){
+        title.textContent = "Room Cleaning Photos";
+        back.style.display = "none";
+        add.style.display = "";
+        menu.style.display = "";
+      } else if(view === "photoDetail"){
+        title.textContent = "A"; // 스크린샷처럼 상단에 Room 표시 느낌
+        back.style.display = "";
+        add.style.display = "none";
+        menu.style.display = "none";
+      } else if(view === "guests"){
+        title.textContent = "Guest Calendar";
+        back.style.display = "none";
+        add.style.display = "none";
+        menu.style.display = "";
+      } else if(view === "guestDetail"){
+        title.textContent = "Yoonji Kim";
+        back.style.display = "";
+        add.style.display = "none";
+        menu.style.display = "none";
+      }
+    }
+
+    function setView(view, pushStack = true){
+      if(pushStack && state.view !== view){
+        state.stack.push(state.view);
+      }
+      state.view = view;
+
+      $$("[data-view]").forEach(v => v.classList.remove("active"));
+      document.querySelector(`[data-view="${view}"]`).classList.add("active");
+
+      $("#tabGuests").classList.toggle("active", view === "guests");
+      $("#tabPhotos").classList.toggle("active", view === "photos" || view === "photoDetail");
+
+      setTopbarForView(view);
+    }
+
+    function goBack(){
+      const prev = state.stack.pop();
+      if(prev) setView(prev, false);
+      else setView("photos", false);
+    }
+
+    // --- Photos list rendering ---
+    function renderPhotos(filterText=""){
+      const grid = $("#photosGrid");
+      grid.innerHTML = "";
+      const q = filterText.trim().toLowerCase();
+
+      photos
+        .filter(p => !q || p.room.toLowerCase().includes(q) || p.dateLabel.toLowerCase().includes(q))
+        .forEach(p => {
+          const el = document.createElement("div");
+          el.className = "card";
+          el.innerHTML = `
+            <img class="thumb" alt="room ${p.room}" src="${p.beforeUrl}" />
+            <div class="meta">
+              <div class="room">${p.room}</div>
+              <div class="date">${p.dateLabel}</div>
+            </div>
+          `;
+          el.addEventListener("click", () => {
+            state.selectedPhotoId = p.id;
+            renderPhotoDetail(p.id);
+            setView("photoDetail");
+          });
+          grid.appendChild(el);
+        });
+    }
+
+    function renderPhotoDetail(photoId){
+      const p = photos.find(x => x.id === photoId);
+      if(!p) return;
+
+      $("#detailRoom").textContent = p.room;
+      $("#detailRoom2").textContent = p.room;
+      $("#detailDate").textContent = p.dateLabel;
+      $("#detailUploadAt").textContent = p.uploadAt;
+      $("#detailBefore").src = p.beforeUrl;
+      $("#detailAfter").src = p.afterUrl;
+      $("#detailNotes").textContent = p.notes?.trim() ? p.notes : "—";
+      $("#topTitle").textContent = p.room;
+    }
+
+    // --- Calendar rendering (Nov 2025 fixed demo) ---
+    function renderCalendar(){
+      const year = 2025, monthIndex = 10; // 0=Jan, 10=Nov
+      const first = new Date(year, monthIndex, 1);
+      const last  = new Date(year, monthIndex + 1, 0);
+      const startDow = first.getDay();
+      const totalDays = last.getDate();
+      const cells = 42; // 6 weeks x 7 days
+
+      const daysEl = $("#calDays");
+      daysEl.innerHTML = "";
+
+      // leading days from prev month
+      const prevLast = new Date(year, monthIndex, 0).getDate();
+
+      for(let i=0;i<cells;i++){
+        const cell = document.createElement("div");
+        cell.className = "day";
+        let dayNum, isMuted=false, iso=null;
+
+        if(i < startDow){
+          dayNum = (prevLast - (startDow - 1 - i));
+          isMuted = true;
+        } else if(i >= startDow + totalDays){
+          dayNum = (i - (startDow + totalDays) + 1);
+          isMuted = true;
+        } else {
+          dayNum = (i - startDow + 1);
+          iso = `${year}-11-${String(dayNum).padStart(2,"0")}`;
+        }
+
+        if(isMuted) cell.classList.add("muted");
+        cell.innerHTML = `<div class="num">${dayNum}</div>`;
+
+        // events that start on this day (simple 표시)
+        if(iso){
+          const todays = guestEvents.filter(ev => ev.start === iso);
+          todays.forEach(ev => {
+            const e = document.createElement("div");
+            e.className = "event";
+            e.textContent = ev.name;
+            e.title = `${ev.name} (${ev.start} ~ ${ev.end})`;
+            e.addEventListener("click", () => setView("guestDetail"));
+            cell.appendChild(e);
+          });
+        }
+
+        daysEl.appendChild(cell);
+      }
+    }
+
+    // --- Modal ---
+    function openModal(){ $("#overlay").classList.add("open"); }
+    function closeModal(){ $("#overlay").classList.remove("open"); }
+
+    // --- Wire up ---
+    $("#btnAdd").addEventListener("click", openModal);
+    $("#btnCloseModal").addEventListener("click", closeModal);
+    $("#btnCancel").addEventListener("click", closeModal);
+    $("#overlay").addEventListener("click", (e) => { if(e.target.id === "overlay") closeModal(); });
+
+    $("#btnBack").addEventListener("click", goBack);
+    $("#btnCloseGuest").addEventListener("click", () => setView("guests"));
+
+    $$("[data-nav]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-nav");
+        state.stack = [];
+        setView(target, false);
+      });
+    });
+
+    $("#photoSearch").addEventListener("input", (e) => renderPhotos(e.target.value));
+
+    $("#addForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const newItem = {
+        id: `${fd.get("room") || "X"}-${Date.now()}`,
+        room: (fd.get("room") || "X").trim() || "X",
+        dateLabel: (fd.get("date") || "—").trim() || "—",
+        uploadAt: (fd.get("uploadAt") || "—").trim() || "—",
+        beforeUrl: (fd.get("beforeUrl") || photos[0].beforeUrl).trim(),
+        afterUrl:  (fd.get("afterUrl")  || photos[0].afterUrl).trim(),
+        notes: (fd.get("notes") || "").trim()
+      };
+      photos.unshift(newItem);
+      closeModal();
+      renderPhotos($("#photoSearch").value || "");
+      setView("photos", false);
+      e.target.reset();
+    });
+
+    // init
+    renderPhotos();
+    renderPhotoDetail(state.selectedPhotoId);
+    renderCalendar();
+    setTopbarForView("photos");
+  </script>
 </body>
 </html>
