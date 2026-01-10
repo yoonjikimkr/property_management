@@ -41,8 +41,6 @@
     .screen{
       background: var(--bg);
       border-radius: 32px;
-      overflow:hidden;
-      min-height: 820px;
       position:relative;
     }
     .status{
@@ -417,6 +415,8 @@
       background: var(--accent);
       color: #111;
     }
+    html[data-lang="en"] [lang="ko"] { display: none; }
+    html[data-lang="ko"] [lang="en"] { display: none; }
   </style>
 </head>
 
@@ -443,9 +443,10 @@
           </button>
         </div>
 
-        <div class="title" id="topTitle">Room Cleaning Photos</div>
+        <div class="title" id="topTitle"><span lang="en">Room Cleaning Photos</span><span lang="ko">객실 청소 사진</span></div>
 
         <div class="right">
+          <button class="icon-btn" id="btnLang" title="Toggle Language">EN</button>
           <button class="icon-btn" id="btnTheme" title="Toggle Theme">
             <!-- sun icon -->
             <svg class="icon" viewBox="0 0 24 24" fill="none">
@@ -472,7 +473,7 @@
                 <path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                 <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
               </svg>
-              <input id="photoSearch" placeholder="Search" />
+              <input id="photoSearch" placeholder="Search" lang="en" /><input id="photoSearch" placeholder="검색" lang="ko" />
             </div>
             <button class="filter" title="Filter">
               <svg class="icon" viewBox="0 0 24 24" fill="none">
@@ -498,31 +499,31 @@
                   <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4 11.5-11.5z"
                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
-                Edit
+                <span lang="en">Edit</span><span lang="ko">편집</span>
               </button>
             </div>
           </div>
 
           <div class="section">
-            <h3>Cleaning Details</h3>
+            <h3><span lang="en">Cleaning Details</span><span lang="ko">청소 상세 정보</span></h3>
             <div class="kv">
-              <div class="k">Room</div><div id="detailRoom2">A</div>
-              <div class="k">Upload Date &amp; Time</div><div id="detailUploadAt">November 8, 2025 at 11:00 PM</div>
+              <div class="k"><span lang="en">Room</span><span lang="ko">객실</span></div><div id="detailRoom2">A</div>
+              <div class="k"><span lang="en">Upload Date &amp; Time</span><span lang="ko">업로드 날짜 및 시간</span></div><div id="detailUploadAt">November 8, 2025 at 11:00 PM</div>
             </div>
           </div>
 
           <div class="section">
-            <h3>Before Photo</h3>
+            <h3><span lang="en">Before Photo</span><span lang="ko">청소 전 사진</span></h3>
             <img id="detailBefore" class="photo" alt="Before" src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200&auto=format&fit=crop&q=60" />
           </div>
 
           <div class="section">
-            <h3>After Photo</h3>
+            <h3><span lang="en">After Photo</span><span lang="ko">청소 후 사진</span></h3>
             <img id="detailAfter" class="photo" alt="After" src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=1200&auto=format&fit=crop&q=60" />
           </div>
 
           <div class="section">
-            <h3>Notes</h3>
+            <h3><span lang="en">Notes</span><span lang="ko">메모</span></h3>
             <div class="muted" id="detailNotes">—</div>
           </div>
         </section>
@@ -535,7 +536,7 @@
                 <path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                 <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
               </svg>
-              <input id="guestSearch" placeholder="Search" />
+              <input id="guestSearch" placeholder="Search" lang="en" /><input id="guestSearch" placeholder="검색" lang="ko" />
             </div>
             <button class="filter" title="Filter">
               <svg class="icon" viewBox="0 0 24 24" fill="none">
@@ -560,8 +561,11 @@
           </div>
 
           <div class="section">
-            <h3>Tip</h3>
-            <div class="muted">You can expand to the guest details by clicking on the schedule bar (green pill).</div>
+            <h3><span lang="en">Tip</span><span lang="ko">팁</span></h3>
+            <div class="muted">
+              <span lang="en">You can expand to the guest details by clicking on the schedule bar (green pill).</span>
+              <span lang="ko">일정 바(초록 pill)를 클릭하면 게스트 상세로 이동하도록 확장할 수 있습니다.</span>
+            </div>
           </div>
         </section>
 
@@ -582,16 +586,16 @@
           </div>
 
           <div class="section">
-            <h3>Accommodation Details</h3>
+            <h3><span lang="en">Accommodation Details</span><span lang="ko">숙박 정보</span></h3>
             <div class="kv">
-              <div class="k">Room Type</div><div id="guestRoom">A</div>
-              <div class="k">Check-in Date</div><div id="guestIn">6/20/2025</div>
-              <div class="k">Check-out Date</div><div id="guestOut">6/22/2025</div>
+              <div class="k"><span lang="en">Room Type</span><span lang="ko">객실 유형</span></div><div id="guestRoom">A</div>
+              <div class="k"><span lang="en">Check-in Date</span><span lang="ko">체크인 날짜</span></div><div id="guestIn">6/20/2025</div>
+              <div class="k"><span lang="en">Check-out Date</span><span lang="ko">체크아웃 날짜</span></div><div id="guestOut">6/22/2025</div>
             </div>
           </div>
 
           <div class="section">
-            <h3>Review</h3>
+            <h3><span lang="en">Review</span><span lang="ko">리뷰</span></h3>
             <div class="kv" style="grid-template-columns: 120px 1fr;">
               <div class="muted" id="reviewDate">November 8, 2025</div>
               <div id="reviewText">Respectful, communicative, clean and tidy. Recommend!</div>
@@ -603,9 +607,33 @@
                 <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4 11.5-11.5z"
                       stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-              Edit
+              <span lang="en">Edit</span><span lang="ko">편집</span>
             </button>
           </div>
+        </section>
+
+        <!-- VIEW: Contact form -->
+        <section data-view="contact">
+          <form action="https://formspree.io/f/xgoowlqj" method="POST">
+            <div class="section">
+              <h3><span lang="en">Contact Us</span><span lang="ko">문의하기</span></h3>
+              <div class="field">
+                <label for="name"><span lang="en">Name</span><span lang="ko">이름</span></label>
+                <input type="text" name="name" id="name" required>
+              </div>
+              <div class="field">
+                <label for="email"><span lang="en">Email</span><span lang="ko">이메일</span></label>
+                <input type="email" name="email" id="email" required>
+              </div>
+              <div class="field">
+                <label for="message"><span lang="en">Message</span><span lang="ko">메시지</span></label>
+                <textarea name="message" id="message" required></textarea>
+              </div>
+              <div class="actions">
+                <button type="submit" class="btn primary"><span lang="en">Send</span><span lang="ko">보내기</span></button>
+              </div>
+            </div>
+          </form>
         </section>
       </main>
 
@@ -618,7 +646,7 @@
             <path d="M22 21v-2a4 4 0 0 0-3-3.87" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
             <path d="M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
           </svg>
-          Guests
+          <span lang="en">Guests</span><span lang="ko">게스트</span>
         </button>
 
         <button class="tab active" data-nav="photos" id="tabPhotos" type="button" title="Room Cleaning Photos">
@@ -626,7 +654,15 @@
             <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/>
             <path d="M8 11l2-2 4 4 2-2 3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          Room Cleaning Photos
+          <span lang="en">Room Cleaning Photos</span><span lang="ko">객실 청소 사진</span>
+        </button>
+
+        <button class="tab" data-nav="contact" id="tabContact" type="button" title="Contact">
+          <svg class="icon" viewBox="0 0 24 24" fill="none">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="22,6 12,13 2,6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span lang="en">Contact</span><span lang="ko">문의</span>
         </button>
       </nav>
 
@@ -635,7 +671,7 @@
         <div class="sheet" role="dialog" aria-modal="true" aria-label="Add Room Cleaning Photo">
           <div class="handle" aria-hidden="true"></div>
           <div class="sheet-head">
-            <div style="font-weight:800;">Room Cleaning Photos</div>
+            <div style="font-weight:800;"><span lang="en">Room Cleaning Photos</span><span lang="ko">객실 청소 사진</span></div>
             <button class="icon-btn" id="btnCloseModal" title="Close">
               <svg class="icon" viewBox="0 0 24 24" fill="none">
                 <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -645,38 +681,38 @@
 
           <form class="sheet-body" id="addForm">
             <div class="field">
-              <label>Room</label>
+              <label><span lang="en">Room</span><span lang="ko">객실</span></label>
               <input name="room" placeholder="A" />
             </div>
 
             <div class="field">
-              <label>Date</label>
+              <label><span lang="en">Date</span><span lang="ko">날짜</span></label>
               <input name="date" placeholder="mm/dd/yyyy --:-- --" />
             </div>
 
             <div class="field">
-              <label>Before Photo</label>
+              <label><span lang="en">Before Photo</span><span lang="ko">청소 전 사진</span></label>
               <input name="beforeUrl" placeholder="Choose an image... (URL)" />
             </div>
 
             <div class="field">
-              <label>After Photo</label>
+              <label><span lang="en">After Photo</span><span lang="ko">청소 후 사진</span></label>
               <input name="afterUrl" placeholder="Choose an image... (URL)" />
             </div>
 
             <div class="field">
-              <label>Upload Time</label>
+              <label><span lang="en">Upload Time</span><span lang="ko">업로드 시간</span></label>
               <input name="uploadAt" placeholder="mm/dd/yyyy --:-- --" />
             </div>
 
             <div class="field">
-              <label>Cleaning Notes</label>
+              <label><span lang="en">Cleaning Notes</span><span lang="ko">청소 메모</span></label>
               <textarea name="notes" placeholder=""></textarea>
             </div>
 
             <div class="actions">
-              <button class="btn" type="button" id="btnCancel">Cancel</button>
-              <button class="btn primary" type="submit">Submit</button>
+              <button class="btn" type="button" id="btnCancel"><span lang="en">Cancel</span><span lang="ko">취소</span></button>
+              <button class="btn primary" type="submit"><span lang="en">Submit</span><span lang="ko">제출</span></button>
             </div>
           </form>
         </div>
@@ -756,7 +792,7 @@
         add.style.display = "none";
         menu.style.display = "none";
       } else if(view === "guests"){
-        title.textContent = "Guest Calendar";
+        title.innerHTML = `<span lang="en">Guest Calendar</span><span lang="ko">게스트 달력</span>`;
         back.style.display = "none";
         add.style.display = "none";
         menu.style.display = "";
@@ -765,6 +801,11 @@
         back.style.display = "";
         add.style.display = "none";
         menu.style.display = "none";
+      } else if(view === "contact"){
+        title.innerHTML = `<span lang="en">Contact</span><span lang="ko">문의</span>`;
+        back.style.display = "none";
+        add.style.display = "none";
+        menu.style.display = "";
       }
     }
 
@@ -779,6 +820,7 @@
 
       $("#tabGuests").classList.toggle("active", view === "guests");
       $("#tabPhotos").classList.toggle("active", view === "photos" || view === "photoDetail");
+      $("#tabContact").classList.toggle("active", view === "contact");
 
       setTopbarForView(view);
     }
@@ -960,6 +1002,25 @@
     // Apply saved theme on load
     const savedTheme = localStorage.getItem("theme") || "light";
     applyTheme(savedTheme);
+  </script>
+  <script>
+    // --- Language switcher ---
+    const langBtn = document.getElementById("btnLang");
+
+    function applyLang(lang) {
+      htmlEl.dataset.lang = lang;
+      langBtn.textContent = lang === "en" ? "KO" : "EN";
+      localStorage.setItem("lang", lang);
+    }
+
+    langBtn.addEventListener("click", () => {
+      const newLang = htmlEl.dataset.lang === "en" ? "ko" : "en";
+      applyLang(newLang);
+    });
+
+    // Apply saved language on load
+    const savedLang = localStorage.getItem("lang") || "en";
+    applyLang(savedLang);
   </script>
 </body>
 </html>
