@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -11,7 +11,7 @@
       --text:#111827;
       --muted:#6b7280;
       --line:#e5e7eb;
-      --accent:#9db27c;     /* 스크린샷 느낌의 연한 그린 */
+      --accent:#9db27c;     /* A light green with a screenshot feel */
       --accent-2:#7e9660;
       --shadow: 0 10px 25px rgba(0,0,0,.08);
       --radius: 16px;
@@ -21,7 +21,7 @@
     *{ box-sizing:border-box; }
     body{
       margin:0;
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans KR", Arial, sans-serif;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
       background:#0b1220;
       color:var(--text);
       display:flex;
@@ -370,6 +370,54 @@
     }
     .day.muted{ background:#fbfbfb; }
   </style>
+  <style>
+    html[data-theme="dark"]{
+      --bg: #0b1220;
+      --card: #1c2433;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --line: #374151;
+      --accent: #a7c080;
+      --accent-2: #8fab6d;
+      color-scheme: dark;
+    }
+    html[data-theme="dark"] .phone{ background: #000; }
+    html[data-theme="dark"] .status{ background: var(--bg); }
+    html[data-theme="dark"] .search,
+    html[data-theme="dark"] .filter,
+    html[data-theme="dark"] .bottom-nav,
+    html[data-theme="dark"] .sheet,
+    html[data-theme="dark"] input,
+    html[data-theme="dark"] textarea,
+    html[data-theme="dark"] .monthbar .chip,
+    html[data-theme="dark"] .cal,
+    html[data-theme="dark"] .day,
+    html[data-theme="dark"] .actions,
+    html[data-theme="dark"] .btn{
+      background: var(--card);
+      border-color: var(--line);
+      color: var(--text);
+    }
+    html[data-theme="dark"] .cal .dow div{
+      background: #111827;
+      border-color: var(--line);
+    }
+    html[data-theme="dark"] .day.muted{ background: #111827; }
+    html[data-theme="dark"] .btn.primary{
+      background: var(--accent);
+      border-color: var(--accent-2);
+      color: #111;
+    }
+    html[data-theme="dark"] .pill-btn{
+      background: var(--accent);
+      border-color: var(--accent-2);
+      color: #111;
+    }
+    html[data-theme="dark"] .event{
+      background: var(--accent);
+      color: #111;
+    }
+  </style>
 </head>
 
 <body>
@@ -377,7 +425,7 @@
     <div class="screen" id="app">
       <div class="status"><div class="notch" aria-hidden="true"></div></div>
 
-      <!-- Topbar (내용에 따라 제목/버튼이 바뀜) -->
+      <!-- Topbar (title/buttons change depending on content) -->
       <div class="topbar">
         <div class="left">
           <button class="icon-btn" id="btnBack" title="Back" style="display:none;">
@@ -398,6 +446,13 @@
         <div class="title" id="topTitle">Room Cleaning Photos</div>
 
         <div class="right">
+          <button class="icon-btn" id="btnTheme" title="Toggle Theme">
+            <!-- sun icon -->
+            <svg class="icon" viewBox="0 0 24 24" fill="none">
+              <path d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM22 12h1M12 2V1M1 12H0M12 23v-1M4.2 19.8l-.7.7M19.8 4.2l.7-.7M4.2 4.2l-.7-.7M19.8 19.8l.7.7"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
           <button class="icon-btn" id="btnAdd" title="Add">
             <!-- plus circle -->
             <svg class="icon" viewBox="0 0 24 24" fill="none">
@@ -506,7 +561,7 @@
 
           <div class="section">
             <h3>Tip</h3>
-            <div class="muted">일정 바(초록 pill)를 클릭하면 게스트 상세로 이동하도록 확장할 수 있습니다.</div>
+            <div class="muted">You can expand to the guest details by clicking on the schedule bar (green pill).</div>
           </div>
         </section>
 
@@ -631,7 +686,7 @@
   </div>
 
   <script>
-    // --- Demo data (원하는 데이터 구조로 교체 가능) ---
+    // --- Demo data (can be replaced with your own data structure) ---
     const photos = [
       {
         id: "A-2025-11-15",
@@ -696,7 +751,7 @@
         add.style.display = "";
         menu.style.display = "";
       } else if(view === "photoDetail"){
-        title.textContent = "A"; // 스크린샷처럼 상단에 Room 표시 느낌
+        title.textContent = "A"; // Display the room at the top like a screenshot
         back.style.display = "";
         add.style.display = "none";
         menu.style.display = "none";
@@ -809,7 +864,7 @@
         if(isMuted) cell.classList.add("muted");
         cell.innerHTML = `<div class="num">${dayNum}</div>`;
 
-        // events that start on this day (simple 표시)
+        // events that start on this day (simple display)
         if(iso){
           const todays = guestEvents.filter(ev => ev.start === iso);
           todays.forEach(ev => {
@@ -873,6 +928,38 @@
     renderPhotoDetail(state.selectedPhotoId);
     renderCalendar();
     setTopbarForView("photos");
+  </script>
+  <script>
+    // --- Theme switcher ---
+    const themeBtn = document.getElementById("btnTheme");
+    const htmlEl = document.documentElement;
+
+    function setIconForTheme(theme) {
+      const icon = theme === "dark" ?
+        `<svg class="icon" viewBox="0 0 24 24" fill="none">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>` : // moon
+        `<svg class="icon" viewBox="0 0 24 24" fill="none">
+            <path d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM22 12h1M12 2V1M1 12H0M12 23v-1M4.2 19.8l-.7.7M19.8 4.2l.7-.7M4.2 4.2l-.7-.7M19.8 19.8l.7.7"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>`; // sun
+      themeBtn.innerHTML = icon;
+    }
+
+    function applyTheme(theme) {
+      htmlEl.dataset.theme = theme;
+      setIconForTheme(theme);
+      localStorage.setItem("theme", theme);
+    }
+
+    themeBtn.addEventListener("click", () => {
+      const newTheme = htmlEl.dataset.theme === "dark" ? "light" : "dark";
+      applyTheme(newTheme);
+    });
+
+    // Apply saved theme on load
+    const savedTheme = localStorage.getItem("theme") || "light";
+    applyTheme(savedTheme);
   </script>
 </body>
 </html>
